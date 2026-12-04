@@ -1,8 +1,9 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { Injectable, inject, signal } from '@angular/core';
-import { Subject, catchError, finalize, map, of, switchMap } from 'rxjs';
+import { isPlatformBrowser } from '@angular/common';
+import { ApplicationRef, Injectable, PLATFORM_ID, computed, inject, signal } from '@angular/core';
+import { Observable, catchError, finalize, map, of, shareReplay } from 'rxjs';
 import { environment } from '../../../environments/environment';
-import { Category, Product } from '../models/product.model';
+import { ALL_CATEGORY, Category, Product } from '../models/product.model';
 import { toUserFriendlyErrorMessage } from '../utils/api-error.util';
 import { resolveProductImageUrl } from '../utils/product-image.util';
 import { resolveCategoryImageUrl } from '../utils/category-image.util';
@@ -58,59 +59,116 @@ export interface ProductFilters {
   maxPrice?: number;
 }
 
+/** Refetch the catalogue in the background when it is older than this. */
+const CATALOG_MAX_AGE_MS = 5 * 60 * 1000;
+
+/**
+ * Storefront products.
+ *
+ * The whole published catalogue is fetched once (a few hundred items) and kept in memory. Category,
+ * search and price filters run in the browser against that list, so changing a filter is instant and
+ * needs no network round-trip. The list is refreshed in the background once the app is running (so a
+ * prerendered page never keeps showing build-time prices) and whenever it is older than five minutes.
+ */
 @Injectable({ providedIn: 'root' })
 export class ProductService {
   private readonly http = inject(HttpClient);
+  private readonly appRef = inject(ApplicationRef);
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   private readonly storeUrl = `${environment.apiUrl}/api/store`;
 
-  readonly products = signal<Product[]>([]);
+  /** Every published product, or null until the first response arrives. */
+  private readonly catalog = signal<Product[] | null>(null);
+  private readonly filters = signal<ProductFilters>({});
+  private catalogFetchedAt = 0;
+  private catalogRequest: Observable<Product[] | null> | null = null;
+  private revalidateAfterStable = false;
+
   readonly categories = signal<Category[]>([]);
-  readonly loading = signal(false);
   readonly error = signal<string | null>(null);
+  private readonly fetching = signal(false);
+
+  /** True only while there is nothing to show yet; background refreshes keep the current list. */
+  readonly loading = computed(() => this.catalog() === null && this.fetching());
+
+  /** Products matching the current filters (see {@link loadProducts}). */
+  readonly products = computed(() => {
+    const catalog = this.catalog();
+    if (!catalog) {
+      return [] as Product[];
+    }
+    return filterProducts(catalog, this.filters(), this.categories());
+  });
 
   readonly selectedProduct = signal<Product | null>(null);
   readonly detailLoading = signal(false);
   readonly detailError = signal<string | null>(null);
   readonly similarProducts = signal<Product[]>([]);
 
-  private readonly productsLoad$ = new Subject<ProductFilters>();
-
   constructor() {
-    this.productsLoad$
-      .pipe(
-        switchMap((filters) => {
-          this.loading.set(true);
-          this.error.set(null);
-          return this.fetchProductList(filters);
-        })
-      )
-      .subscribe((products) => {
-        this.products.set(products);
-        this.loading.set(false);
+    if (this.isBrowser) {
+      // During hydration the first catalogue response can come from the SSR/prerender transfer
+      // cache. Once the app is stable, fetch it again so prices and stock are current.
+      this.appRef.whenStable().then(() => {
+        if (this.revalidateAfterStable) {
+          this.refreshCatalog();
+        }
       });
+    }
   }
 
+  /** Applies filters to the cached catalogue, fetching it first if needed. Instant once loaded. */
   loadProducts(filters: ProductFilters = {}): void {
-    this.productsLoad$.next(filters);
+    this.filters.set({ ...filters });
+    this.ensureCatalog();
   }
 
-  private fetchProductList(filters: ProductFilters) {
-    let params = new HttpParams();
-    if (filters.category && filters.category !== 'All') {
-      params = params.set('category', filters.category);
+  /** Fetches the catalogue unless a fresh copy is already in memory or on its way. */
+  ensureCatalog(): void {
+    if (this.catalogRequest) {
+      return;
     }
-    if (filters.q) {
-      params = params.set('q', filters.q);
+    const stale = Date.now() - this.catalogFetchedAt > CATALOG_MAX_AGE_MS;
+    if (this.catalog() === null || stale || this.error()) {
+      this.refreshCatalog();
     }
-    if (filters.maxPrice != null) {
-      params = params.set('maxPrice', String(filters.maxPrice));
+  }
+
+  private refreshCatalog(): void {
+    if (this.catalogRequest) {
+      return;
+    }
+    if (this.isBrowser && !this.catalogFetchedAt) {
+      this.revalidateAfterStable = true;
     }
 
-    return this.http.get<StoreProductDto[]>(`${this.storeUrl}/products`, { params }).pipe(
+    this.fetching.set(true);
+    const request = this.fetchProductList().pipe(
+      finalize(() => {
+        this.fetching.set(false);
+        this.catalogRequest = null;
+      }),
+      shareReplay(1)
+    );
+    this.catalogRequest = request;
+    request.subscribe((products) => {
+      if (products) {
+        this.catalog.set(products);
+        this.catalogFetchedAt = Date.now();
+        this.error.set(null);
+      }
+    });
+  }
+
+  private fetchProductList(): Observable<Product[] | null> {
+    return this.http.get<StoreProductDto[]>(`${this.storeUrl}/products`).pipe(
       map((items) => items.map((item) => this.mapProduct(item))),
       catchError((err) => {
-        this.error.set(toUserFriendlyErrorMessage(err, PRODUCTS_LOAD_ERROR));
-        return of([] as Product[]);
+        // Keep showing the last good list if a background refresh fails.
+        if (this.catalog() === null) {
+          this.error.set(toUserFriendlyErrorMessage(err, PRODUCTS_LOAD_ERROR));
+        }
+        return of(null);
       })
     );
   }
@@ -152,17 +210,22 @@ export class ProductService {
   }
 
   loadSimilarProducts(category: string, excludeSlug: string): void {
-    const params = new HttpParams().set('category', category);
+    const pickSimilar = (products: Product[]) =>
+      filterProducts(products, { category }, this.categories())
+        .filter((p) => p.slug !== excludeSlug)
+        .slice(0, 6);
 
+    const catalog = this.catalog();
+    if (catalog) {
+      this.similarProducts.set(pickSimilar(catalog));
+      return;
+    }
+
+    const params = new HttpParams().set('category', category);
     this.http
       .get<StoreProductDto[]>(`${this.storeUrl}/products`, { params })
       .pipe(
-        map((items) =>
-          items
-            .map((item) => this.mapProduct(item))
-            .filter((p) => p.slug !== excludeSlug)
-            .slice(0, 6)
-        ),
+        map((items) => pickSimilar(items.map((item) => this.mapProduct(item)))),
         catchError(() => of([] as Product[]))
       )
       .subscribe((products) => this.similarProducts.set(products));
@@ -221,4 +284,53 @@ export class ProductService {
       itemCondition: dto.itemCondition,
     };
   }
+}
+
+/**
+ * Same rules as the backend's /api/store/products filters: a main category matches the products of
+ * its storefront-visible sub-categories, a sub-category matches its own products, and the search text
+ * matches the name or description.
+ */
+export function filterProducts(
+  products: Product[],
+  filters: ProductFilters,
+  categoryTree: Category[]
+): Product[] {
+  const category = filters.category?.trim().toLowerCase();
+  const q = filters.q?.trim().toLowerCase();
+  const maxPrice = filters.maxPrice;
+
+  let categoryNames: Set<string> | null = null;
+  let matchMainCategory = false;
+  if (category && category !== ALL_CATEGORY.toLowerCase()) {
+    const main = categoryTree.find((c) => c.name.toLowerCase() === category);
+    if (main) {
+      categoryNames = new Set((main.subCategories ?? []).map((sub) => sub.name.toLowerCase()));
+    } else if (categoryTree.length > 0) {
+      categoryNames = new Set([category]);
+    } else {
+      // Category tree not loaded yet: match on the product's own category or main category.
+      categoryNames = new Set([category]);
+      matchMainCategory = true;
+    }
+  }
+
+  if (!categoryNames && !q && maxPrice == null) {
+    return products;
+  }
+
+  return products.filter((p) => {
+    if (categoryNames) {
+      const inCategory =
+        categoryNames.has(p.category.toLowerCase()) ||
+        (matchMainCategory && !!p.mainCategory && categoryNames.has(p.mainCategory.toLowerCase()));
+      if (!inCategory) {
+        return false;
+      }
+    }
+    if (q && !p.name.toLowerCase().includes(q) && !p.desc.toLowerCase().includes(q)) {
+      return false;
+    }
+    return maxPrice == null || p.price <= maxPrice;
+  });
 }

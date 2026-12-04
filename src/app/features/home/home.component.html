@@ -102,7 +102,7 @@
       } @else {
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           @for (product of featuredProducts(); track product.id) {
-            <app-product-card [product]="product" (addToCart)="addToCart($event)" />
+            <app-product-card [product]="product" [priority]="true" (addToCart)="addToCart($event)" />
           }
         </div>
       }
