@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Connect WhatsApp</title>
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; max-width: 640px; margin: 24px auto; padding: 0 16px; color: #1f2937; background: #fff; }
+    h1 { font-size: 1.4rem; }
+    fieldset { border: 1px solid #d1d5db; border-radius: 8px; margin: 16px 0; padding: 12px 16px; }
+    label { display: block; margin: 8px 0 4px; font-size: .9rem; }
+    input { width: 100%; box-sizing: border-box; padding: 8px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 1rem; }
+    button { margin-top: 12px; padding: 10px 18px; border: 0; border-radius: 6px; background: #128c7e; color: #fff; font-size: 1rem; cursor: pointer; }
+    button:disabled { background: #9ca3af; cursor: default; }
+    ul { padding-left: 20px; }
+    pre { background: #f3f4f6; padding: 12px; border-radius: 6px; white-space: pre-wrap; word-break: break-all; }
+    .muted { color: #6b7280; font-size: .85rem; }
+    .error { color: #b91c1c; }
+    .ok { color: #047857; }
+  </style>
+</head>
+<body>
+  <h1>Connect the shop's WhatsApp number</h1>
+  <p class="muted">One-time setup for Sri Renga. Connects the existing WhatsApp Business app number to the
+    Cloud API (Coexistence) so order updates are sent from it.</p>
+
+  <fieldset>
+    <legend>Before you start</legend>
+    <ul>
+      <li>WhatsApp Business app on the shop phone is version <strong>2.24.17 or newer</strong>.</li>
+      <li>Keep the WhatsApp Business app <strong>open</strong> on the phone during setup.</li>
+      <li>Have the phone with the shop number <strong>in your hand</strong> (you will scan a QR code / confirm there).</li>
+    </ul>
+  </fieldset>
+
+  <fieldset>
+    <legend>1. Staff sign-in (admin)</legend>
+    <label for="username">Username</label>
+    <input id="username" autocomplete="username">
+    <label for="password">Password</label>
+    <input id="password" type="password" autocomplete="current-password">
+    <button id="loginBtn" type="button">Sign in</button>
+    <p id="loginStatus" class="muted"></p>
+  </fieldset>
+
+  <fieldset>
+    <legend>2. Connect</legend>
+    <button id="connectBtn" type="button" disabled>Connect WhatsApp</button>
+    <p id="status" class="muted">Sign in first.</p>
+    <div id="session"></div>
+    <pre id="result" hidden></pre>
+  </fieldset>
+
+  <script>
+    (function () {
+      var API_BASE = 'https://ghopon.com/trueup-lite-renga';
+      var APP_ID = '1629805288882857';
+      var CONFIG_ID = '1717242160188556';
+      var GRAPH_VERSION = 'v26.0';
+
+      var staffToken = null;
+      var code = null;
+      var sessionInfo = null; // { event, waba_id, phone_number_id, business_id }
+      var submitted = false;
+
+      var el = function (id) { return document.getElementById(id); };
+      function setStatus(text, cls) {
+        el('status').textContent = text;
+        el('status').className = cls || 'muted';
+      }
+      function showSession(info, event) {
+        var box = el('session');
+        box.innerHTML = '';
+        var rows = [
+          ['Event', event],
+          ['WABA ID', info.waba_id],
+          ['Phone number ID (set as WHATSAPP_PHONE_NUMBER_ID)', info.phone_number_id],
+          ['Business ID', info.business_id]
+        ];
+        rows.forEach(function (r) {
+          var p = document.createElement('p');
+          var b = document.createElement('strong');
+          b.textContent = r[0] + ': ';
+          p.appendChild(b);
+          p.appendChild(document.createTextNode(r[1] || '-'));
+          box.appendChild(p);
+        });
+      }
+
+      // Staff login: the backend returns a session token that it also accepts as a Bearer token.
+      el('loginBtn').addEventListener('click', function () {
+        el('loginStatus').textContent = 'Signing in…';
+        el('loginStatus').className = 'muted';
+        fetch(API_BASE + '/reg/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username: el('username').value, password: el('password').value })
+        }).then(function (res) {
+          return res.json().then(function (body) { return { ok: res.ok, body: body }; });
+        }).then(function (r) {
+          if (!r.ok || !r.body.token) {
+            throw new Error((r.body && r.body.error) || 'Sign-in failed');
+          }
+          staffToken = r.body.token;
+          el('password').value = '';
+          el('loginStatus').textContent = 'Signed in as ' + r.body.username + '.';
+          el('loginStatus').className = 'ok';
+          el('connectBtn').disabled = typeof FB === 'undefined';
+          setStatus(typeof FB === 'undefined' ? 'Loading Facebook SDK…' : 'Ready. Click "Connect WhatsApp".');
+        }).catch(function (e) {
+          el('loginStatus').textContent = e.message;
+          el('loginStatus').className = 'error';
+        });
+      });
+
+      window.fbAsyncInit = function () {
+        FB.init({ appId: APP_ID, autoLogAppEvents: true, xfbml: true, version: GRAPH_VERSION });
+        if (staffToken) {
+          el('connectBtn').disabled = false;
+          setStatus('Ready. Click "Connect WhatsApp".');
+        }
+      };
+
+      // Session info from the Embedded Signup popup.
+      window.addEventListener('message', function (event) {
+        var host;
+        try { host = new URL(event.origin).hostname; } catch (e) { return; }
+        if (host !== 'facebook.com' && !/\.facebook\.com$/.test(host)) {
+          return;
+        }
+        var data;
+        try { data = JSON.parse(event.data); } catch (e) { return; }
+        if (!data || data.type !== 'WA_EMBEDDED_SIGNUP') {
+          return;
+        }
+        if (typeof data.event === 'string' && data.event.indexOf('FINISH') === 0) {
+          sessionInfo = {
+            event: data.event,
+            waba_id: data.data && data.data.waba_id,
+            phone_number_id: data.data && data.data.phone_number_id,
+            business_id: data.data && data.data.business_id
+          };
+          showSession(sessionInfo, data.event);
+          maybeSubmit();
+        } else if (data.event === 'CANCEL') {
+          var why = (data.data && (data.data.error_message || data.data.current_step)) || 'unknown step';
+          setStatus('Setup was cancelled: ' + why, 'error');
+        } else if (data.event === 'ERROR') {
+          setStatus('Setup error: ' + ((data.data && data.data.error_message) || 'unknown'), 'error');
+        }
+      });
+
+      // The code expires about 30 s after it is issued, so send as soon as both pieces have arrived.
+      function maybeSubmit() {
+        if (submitted || !code || !sessionInfo) {
+          return;
+        }
+        submitted = true;
+        setStatus('Finishing setup on the server…');
+        fetch(API_BASE + '/api/whatsapp/connect-own-number', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + staffToken },
+          body: JSON.stringify({
+            code: code,
+            event: sessionInfo.event,
+            wabaId: sessionInfo.waba_id,
+            phoneNumberId: sessionInfo.phone_number_id,
+            businessId: sessionInfo.business_id
+          })
+        }).then(function (res) {
+          return res.text().then(function (text) { return { ok: res.ok, status: res.status, text: text }; });
+        }).then(function (r) {
+          var pretty = r.text;
+          try { pretty = JSON.stringify(JSON.parse(r.text), null, 2); } catch (e) { /* keep raw */ }
+          el('result').hidden = false;
+          el('result').textContent = pretty || ('HTTP ' + r.status);
+          setStatus(r.ok ? 'Connected. Copy the Phone number ID to the server settings.'
+                         : 'Server returned HTTP ' + r.status + '.', r.ok ? 'ok' : 'error');
+        }).catch(function (e) {
+          setStatus('Could not reach the server: ' + e.message, 'error');
+        });
+      }
+
+      el('connectBtn').addEventListener('click', function () {
+        code = null;
+        sessionInfo = null;
+        submitted = false;
+        el('result').hidden = true;
+        el('session').innerHTML = '';
+        setStatus('Follow the steps in the Facebook window…');
+        FB.login(function (response) {
+          if (response.authResponse && response.authResponse.code) {
+            code = response.authResponse.code;
+            maybeSubmit();
+            if (!sessionInfo) {
+              setStatus('Waiting for setup details from Facebook…');
+            }
+          } else {
+            setStatus('Facebook login was not completed.', 'error');
+          }
+        }, {
+          config_id: CONFIG_ID,
+          response_type: 'code',
+          override_default_response_type: true,
+          extras: { setup: {}, featureType: 'whatsapp_business_app_onboarding', sessionInfoVersion: '3' }
+        });
+      });
+    })();
+  </script>
+  <script async defer crossorigin="anonymous" src="https://connect.facebook.net/en_US/sdk.js"></script>
+</body>
+</html>
