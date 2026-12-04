@@ -21,8 +21,12 @@ import { PRODUCT_PLACEHOLDER_IMAGE } from '../../../core/utils/product-image.uti
             >
               <div class="aspect-square bg-slate-50 overflow-hidden">
                 <img
-                  [src]="product.image | productImage"
+                  [src]="product.image | productImage: 400"
                   [alt]="product.name"
+                  width="400"
+                  height="400"
+                  loading="lazy"
+                  decoding="async"
                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                   (error)="onImageError($event)"
                 />

@@ -26,3 +26,28 @@ export function resolveProductImageUrl(image?: string | null): string {
 
   return `${environment.apiUrl}${url.startsWith('/') ? url : `/${url}`}`;
 }
+
+const ITEM_IMAGE_PATH = '/api/item/image/';
+const VIDEO_EXTENSION = /\.(mp4|mov|webm)$/i;
+
+/**
+ * URL of a smaller copy of a product image for grids and lists. The backend makes and caches a
+ * JPEG of that width (allowed: 200, 400, 600) for `/api/item/image/...`; other URLs are unchanged.
+ */
+export function productThumbnailUrl(image: string | null | undefined, width: 200 | 400 | 600): string {
+  const url = resolveProductImageUrl(image);
+  const path = url.split('?')[0];
+  if (!path.includes(ITEM_IMAGE_PATH) || VIDEO_EXTENSION.test(path)) {
+    return url;
+  }
+  return `${url}${url.includes('?') ? '&' : '?'}w=${width}`;
+}
+
+/** `srcset` for a product image in a grid card: 400px and 600px wide copies. */
+export function productThumbnailSrcset(image: string | null | undefined): string | null {
+  const small = productThumbnailUrl(image, 400);
+  if (small === resolveProductImageUrl(image)) {
+    return null;
+  }
+  return `${small} 400w, ${productThumbnailUrl(image, 600)} 600w`;
+}

@@ -2,10 +2,13 @@ import { ChangeDetectionStrategy, Component, computed, input, output } from '@an
 import { RouterLink } from '@angular/router';
 import { Product } from '../../../core/models/product.model';
 import { ProductPriceComponent } from '../product-price/product-price.component';
-import { ProductImagePipe } from '../../pipes/product-image.pipe';
+import {
+  productThumbnailSrcset,
+  productThumbnailUrl,
+} from '../../../core/utils/product-image.util';
 @Component({
   selector: 'app-product-card',
-  imports: [RouterLink, ProductPriceComponent, ProductImagePipe],
+  imports: [RouterLink, ProductPriceComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-lg border border-slate-100 transition-all duration-300 group flex flex-col h-full">
@@ -14,7 +17,18 @@ import { ProductImagePipe } from '../../pipes/product-image.pipe';
         class="block no-underline text-inherit hover:no-underline"
       >
         <div class="relative aspect-[4/3] overflow-hidden bg-slate-50">
-          <img [src]="product().image | productImage" [alt]="imageAlt()" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          <img
+            [src]="imageSrc()"
+            [attr.srcset]="imageSrcset()"
+            sizes="(min-width: 1280px) 300px, (min-width: 640px) 45vw, 100vw"
+            [alt]="imageAlt()"
+            width="400"
+            height="300"
+            [attr.loading]="priority() ? 'eager' : 'lazy'"
+            [attr.fetchpriority]="priority() ? 'high' : 'auto'"
+            decoding="async"
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          />
           @if (product().rating >= 4.8) {
             <span class="absolute top-3 left-3 bg-amber-500 text-white text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wider shadow-sm">Bestseller</span>
           }
@@ -43,7 +57,12 @@ import { ProductImagePipe } from '../../pipes/product-image.pipe';
 })
 export class ProductCardComponent {
   readonly product = input.required<Product>();
+  /** Set for cards in the first screenful so their images load straight away. */
+  readonly priority = input(false);
   readonly addToCart = output<Product>();
+
+  readonly imageSrc = computed(() => productThumbnailUrl(this.product().image, 400));
+  readonly imageSrcset = computed(() => productThumbnailSrcset(this.product().image));
 
   readonly imageAlt = computed(() => {
     const p = this.product();
