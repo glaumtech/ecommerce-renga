@@ -29,19 +29,26 @@ import { AppCurrencyPipe } from '../../../shared/pipes/app-currency.pipe';
                 type="button"
                 role="radio"
                 [attr.aria-checked]="v.id === variant()?.id"
+                [disabled]="v.inStock === false"
                 (click)="variantChange.emit(v)"
                 class="min-w-[5.5rem] px-4 py-2 rounded-lg border-2 text-left transition-colors"
                 [class]="
-                  v.id === variant()?.id
-                    ? 'border-orange-600 bg-orange-50 text-slate-900'
-                    : 'border-slate-200 bg-white text-slate-700 hover:border-slate-400'
+                  v.inStock === false
+                    ? 'border-dashed border-slate-200 bg-slate-50 text-slate-400 cursor-not-allowed'
+                    : v.id === variant()?.id
+                      ? 'border-orange-600 bg-orange-50 text-slate-900'
+                      : 'border-slate-200 bg-white text-slate-700 hover:border-slate-400'
                 "
               >
-                <span class="block text-sm font-semibold">{{ v.label }}</span>
+                <span class="block text-sm font-semibold" [class.line-through]="v.inStock === false">{{ v.label }}</span>
                 @if (v.name) {
-                  <span class="block text-xs text-slate-500">{{ v.name }}</span>
+                  <span class="block text-xs" [class.text-slate-500]="v.inStock !== false">{{ v.name }}</span>
                 }
-                <span class="block text-xs font-medium text-slate-600 mt-0.5">{{ v.price | appCurrency }}</span>
+                @if (v.inStock === false) {
+                  <span class="block text-xs font-medium mt-0.5">Out of stock</span>
+                } @else {
+                  <span class="block text-xs font-medium text-slate-600 mt-0.5">{{ v.price | appCurrency }}</span>
+                }
               </button>
             }
           </div>
@@ -73,7 +80,7 @@ import { AppCurrencyPipe } from '../../../shared/pipes/app-currency.pipe';
             +
           </button>
         </div>
-        @if (product().qty != null && product().qty! > 0) {
+        @if (inStock()) {
           <span class="text-sm text-green-600 font-medium">In stock</span>
         } @else {
           <span class="text-sm text-red-600 font-medium">Out of stock</span>
@@ -119,6 +126,10 @@ export class ProductInfoComponent {
   readonly buyNow = output<void>();
 
   inStock(): boolean {
+    const v = this.variant();
+    if (v && v.inStock != null) {
+      return v.inStock;
+    }
     const qty = this.product().qty;
     return qty == null || qty > 0;
   }

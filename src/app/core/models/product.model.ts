@@ -15,6 +15,10 @@ export interface ProductVariant {
   name?: string;
   price: number;
   mrp?: number;
+  /** False when the stock left is less than one of this size. Missing = not reported (treat as in stock). */
+  inStock?: boolean;
+  /** How many of this size the stock covers. */
+  maxQuantity?: number;
 }
 
 export interface Product {
@@ -42,6 +46,12 @@ export interface Product {
   itemCondition?: string;
   /** Variants to choose from; `price`/`mrp` above are the first variant's. Empty = sold one way only. */
   variants?: ProductVariant[];
+}
+
+/** The size the shop page shows and a quick add uses: the first in stock, else the first. */
+export function defaultVariant(product: Pick<Product, 'variants'>): ProductVariant | null {
+  const variants = product.variants ?? [];
+  return variants.find((v) => v.inStock !== false) ?? variants[0] ?? null;
 }
 
 /** Variant text for a button or cart line: "5-pack offer · 250g pkt" or just "100 g". */

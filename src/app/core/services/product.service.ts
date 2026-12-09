@@ -44,6 +44,8 @@ interface StoreProductVariantDto {
   name?: string | null;
   price: number | string;
   mrp?: number | string | null;
+  inStock?: boolean;
+  maxQuantity?: number;
 }
 
 interface StoreProductMediaDto {
@@ -298,6 +300,8 @@ export class ProductService {
           name: v.name || undefined,
           price: Number(v.price),
           mrp: v.mrp != null ? Number(v.mrp) : undefined,
+          inStock: v.inStock,
+          maxQuantity: v.maxQuantity,
         }))
         .filter((v) => v.price > 0),
     };
