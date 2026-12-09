@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
-import { Product, ProductVariant } from '../../../core/models/product.model';
+import { Product, ProductVariant, variantDetail, variantTitle as sizeTitle } from '../../../core/models/product.model';
 import { ProductPriceComponent } from '../../../shared/components/product-price/product-price.component';
 import { AppCurrencyPipe } from '../../../shared/pipes/app-currency.pipe';
 @Component({
@@ -14,14 +14,14 @@ import { AppCurrencyPipe } from '../../../shared/pipes/app-currency.pipe';
       <h1 class="text-2xl lg:text-3xl font-bold text-slate-900 mb-6 leading-tight">{{ product().name }}</h1>
 
       <div class="mb-4">
-        <app-product-price [price]="price()" [mrp]="mrp()" [unit]="variant()?.label" size="lg" />
+        <app-product-price [price]="price()" [mrp]="mrp()" [unit]="variantTitle()" size="lg" />
         <p class="text-sm text-slate-500 mt-1">Inclusive of all taxes</p>
       </div>
 
       @if (variants().length > 1) {
         <fieldset class="mb-6 border-0 p-0 m-0 min-w-0">
           <legend class="text-sm font-medium text-slate-700 mb-2">
-            Size: <span class="font-semibold text-slate-900">{{ variant()?.label }}</span>
+            Size: <span class="font-semibold text-slate-900">{{ variantTitle() }}</span>
           </legend>
           <div class="flex flex-wrap gap-2" role="radiogroup">
             @for (v of variants(); track v.id) {
@@ -40,9 +40,9 @@ import { AppCurrencyPipe } from '../../../shared/pipes/app-currency.pipe';
                       : 'border-slate-200 bg-white text-slate-700 hover:border-slate-400'
                 "
               >
-                <span class="block text-sm font-semibold" [class.line-through]="v.inStock === false">{{ v.label }}</span>
-                @if (v.name) {
-                  <span class="block text-xs" [class.text-slate-500]="v.inStock !== false">{{ v.name }}</span>
+                <span class="block text-sm font-semibold" [class.line-through]="v.inStock === false">{{ title(v) }}</span>
+                @if (detail(v); as d) {
+                  <span class="block text-xs" [class.text-slate-500]="v.inStock !== false">{{ d }}</span>
                 }
                 @if (v.inStock === false) {
                   <span class="block text-xs font-medium mt-0.5">Out of stock</span>
@@ -115,6 +115,12 @@ export class ProductInfoComponent {
   readonly variantChange = output<ProductVariant>();
 
   readonly variants = computed(() => this.product().variants ?? []);
+  readonly variantTitle = computed(() => {
+    const v = this.variant();
+    return v ? sizeTitle(v) : undefined;
+  });
+  readonly title = sizeTitle;
+  readonly detail = variantDetail;
   readonly price = computed(() => this.variant()?.price ?? this.product().price);
   readonly mrp = computed(() => {
     const v = this.variant();

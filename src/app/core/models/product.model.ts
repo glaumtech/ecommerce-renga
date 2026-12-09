@@ -13,6 +13,8 @@ export interface ProductVariant {
   label: string;
   /** Optional name the shop gave the unit, e.g. "5-pack offer". */
   name?: string;
+  /** GRAM, KILOGRAM, PACKET or PIECE. */
+  unitType?: string;
   price: number;
   mrp?: number;
   /** False when the stock left is less than one of this size. Missing = not reported (treat as in stock). */
@@ -54,9 +56,29 @@ export function defaultVariant(product: Pick<Product, 'variants'>): ProductVaria
   return variants.find((v) => v.inStock !== false) ?? variants[0] ?? null;
 }
 
-/** Variant text for a button or cart line: "5-pack offer · 250g pkt" or just "100 g". */
+/**
+ * Main text for a size: its name when the shop gave one ("100ml", "Cup: 3"), else its quantity
+ * ("100 g", "250g pkt", "1 pc").
+ */
+export function variantTitle(variant: ProductVariant): string {
+  return variant.name || variant.label;
+}
+
+/**
+ * Quantity shown under a named size, e.g. "250g pkt" under "5-pack offer". Null when it adds
+ * nothing: unnamed sizes (the quantity is already the title) and pieces ("1 pc").
+ */
+export function variantDetail(variant: ProductVariant): string | null {
+  if (!variant.name || variant.unitType === 'PIECE') {
+    return null;
+  }
+  return variant.label;
+}
+
+/** Text for a cart or order line: "5-pack offer · 250g pkt", "100ml" or "100 g". */
 export function variantText(variant: ProductVariant): string {
-  return variant.name ? `${variant.name} · ${variant.label}` : variant.label;
+  const detail = variantDetail(variant);
+  return detail ? `${variantTitle(variant)} · ${detail}` : variantTitle(variant);
 }
 
 export interface Category {

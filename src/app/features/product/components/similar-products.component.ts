@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Product, defaultVariant } from '../../../core/models/product.model';
+import { Product, defaultVariant, variantTitle } from '../../../core/models/product.model';
 import { ProductPriceComponent } from '../../../shared/components/product-price/product-price.component';
 import { ProductImagePipe } from '../../../shared/pipes/product-image.pipe';
 import { PRODUCT_PLACEHOLDER_IMAGE } from '../../../core/utils/product-image.util';
@@ -44,7 +44,8 @@ import { PRODUCT_PLACEHOLDER_IMAGE } from '../../../core/utils/product-image.uti
 })
 export class SimilarProductsComponent {
   shownLabel(product: Product): string | undefined {
-    return defaultVariant(product)?.label;
+    const variant = defaultVariant(product);
+    return variant ? variantTitle(variant) : undefined;
   }
 
   readonly products = input.required<Product[]>();
