@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Product } from '../../../core/models/product.model';
+import { Product, defaultVariant } from '../../../core/models/product.model';
 import { ProductPriceComponent } from '../../../shared/components/product-price/product-price.component';
 import { ProductImagePipe } from '../../../shared/pipes/product-image.pipe';
 import { PRODUCT_PLACEHOLDER_IMAGE } from '../../../core/utils/product-image.util';
@@ -33,7 +33,7 @@ import { PRODUCT_PLACEHOLDER_IMAGE } from '../../../core/utils/product-image.uti
               </div>
               <div class="p-3">
                 <p class="text-xs font-medium text-slate-800 line-clamp-2 leading-tight mb-1">{{ product.name }}</p>
-                <app-product-price [price]="product.price" [mrp]="product.mrp" [unit]="product.variants?.[0]?.label" size="sm" />
+                <app-product-price [price]="product.price" [mrp]="product.mrp" [unit]="shownLabel(product)" size="sm" />
               </div>
             </a>
           }
@@ -43,6 +43,10 @@ import { PRODUCT_PLACEHOLDER_IMAGE } from '../../../core/utils/product-image.uti
   `,
 })
 export class SimilarProductsComponent {
+  shownLabel(product: Product): string | undefined {
+    return defaultVariant(product)?.label;
+  }
+
   readonly products = input.required<Product[]>();
 
   onImageError(event: Event): void {

@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Product } from '../../../core/models/product.model';
+import { Product, defaultVariant } from '../../../core/models/product.model';
 import { ProductPriceComponent } from '../product-price/product-price.component';
 import {
   productThumbnailSrcset,
@@ -43,7 +43,7 @@ import {
       </a>
       <div class="px-5 pb-2.5 flex items-center justify-between pt-2 border-t border-slate-50 mt-auto">
  
-        <app-product-price [price]="product().price" [mrp]="product().mrp" [unit]="product().variants?.[0]?.label" size="md" />
+        <app-product-price [price]="product().price" [mrp]="product().mrp" [unit]="shownVariant()?.label" size="md" />
         <button
           (click)="onAddToCart($event)"
           class="flex items-center justify-center bg-slate-900 hover:bg-amber-600 text-white p-2.5 rounded-lg transition-colors"
@@ -60,6 +60,8 @@ export class ProductCardComponent {
   /** Set for cards in the first screenful so their images load straight away. */
   readonly priority = input(false);
   readonly addToCart = output<Product>();
+
+  readonly shownVariant = computed(() => defaultVariant(this.product()));
 
   readonly imageSrc = computed(() => productThumbnailUrl(this.product().image, 400));
   readonly imageSrcset = computed(() => productThumbnailSrcset(this.product().image));

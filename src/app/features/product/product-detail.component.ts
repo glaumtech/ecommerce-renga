@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, OnDestroy, computed, effect, inject, input, signal } from '@angular/core';
-import { ProductVariant } from '../../core/models/product.model';
+import { ProductVariant, defaultVariant } from '../../core/models/product.model';
 import { Router } from '@angular/router';
 import { isReservedRoutePath } from '../../core/constants/reserved-routes';
 import { CartService } from '../../core/services/cart.service';
@@ -48,11 +48,14 @@ export class ProductDetailComponent implements OnDestroy {
   readonly quantity = signal(1);
   private readonly chosenVariantId = signal<number | null>(null);
 
-  /** The variant picked on the page, else the first one (the price the shop page showed). */
+  /** The variant picked on the page, else the first in stock (the price the shop page showed). */
   readonly selectedVariant = computed<ProductVariant | null>(() => {
-    const variants = this.selectedProduct()?.variants ?? [];
+    const product = this.selectedProduct();
+    if (!product) {
+      return null;
+    }
     const id = this.chosenVariantId();
-    return variants.find((v) => v.id === id) ?? variants[0] ?? null;
+    return product.variants?.find((v) => v.id === id) ?? defaultVariant(product);
   });
 
   constructor() {
@@ -89,7 +92,8 @@ export class ProductDetailComponent implements OnDestroy {
   }
 
   incrementQuantity(): void {
-    this.quantity.update((q) => q + 1);
+    const max = this.selectedVariant()?.maxQuantity;
+    this.quantity.update((q) => (max != null && max > 0 ? Math.min(q + 1, max) : q + 1));
   }
 
   decrementQuantity(): void {
@@ -110,7 +114,14 @@ export class ProductDetailComponent implements OnDestroy {
   }
 
   selectVariant(variant: ProductVariant): void {
+    if (variant.inStock === false) {
+      return;
+    }
     this.chosenVariantId.set(variant.id);
+    const max = variant.maxQuantity;
+    if (max != null && max > 0) {
+      this.quantity.update((q) => Math.min(q, max));
+    }
   }
 
   goToShop(): void {

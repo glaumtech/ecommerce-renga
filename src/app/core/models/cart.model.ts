@@ -5,6 +5,8 @@ export interface CartItem extends Product {
   /** Chosen variant (transaction unit); `price`/`mrp` are that variant's. */
   variantId?: number;
   variantLabel?: string;
+  /** Most of this size the stock covered when it was added; the server checks again at checkout. */
+  maxQuantity?: number;
   /** One cart line per product and variant. */
   lineKey?: string;
 }
