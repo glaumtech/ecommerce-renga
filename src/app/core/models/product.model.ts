@@ -72,7 +72,19 @@ export function variantDetail(variant: ProductVariant): string | null {
   if (!variant.name || variant.unitType === 'PIECE') {
     return null;
   }
-  return variant.label;
+  // A name that only repeats the quantity ("10g" for "10 g") adds nothing.
+  return sameQuantity(variant.name, variant.label) ? null : variant.label;
+}
+
+/** "10g", "10 g", "10 gm" and "10 grams" are the same quantity; so are "1kg" and "1 kgs". */
+function sameQuantity(a: string, b: string): boolean {
+  const norm = (text: string) =>
+    text
+      .toLowerCase()
+      .replace(/\s+/g, '')
+      .replace(/(\d)(grams?|gms?)$/, '$1g')
+      .replace(/(\d)kgs$/, '$1kg');
+  return norm(a) === norm(b);
 }
 
 /** Text for a cart or order line: "5-pack offer · 250g pkt", "100ml" or "100 g". */
