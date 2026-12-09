@@ -10,21 +10,24 @@
   } @else {
     <div class="flex flex-col lg:flex-row gap-8">
       <div class="flex-1 space-y-4">
-        @for (item of cartService.items(); track item.id) {
+        @for (item of cartService.items(); track lineKey(item)) {
           <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 flex flex-col sm:flex-row items-start sm:items-center gap-4">
             <div class="w-24 h-24 bg-slate-100 rounded-lg overflow-hidden flex-shrink-0">
               <img [src]="item.image | productImage" [alt]="item.name" class="w-full h-full object-cover" />
             </div>
             <div class="flex-1">
               <h4 class="font-semibold text-slate-800 line-clamp-1">{{ item.name }}</h4>
+              @if (item.variantLabel) {
+                <p class="text-sm font-medium text-slate-700">{{ item.variantLabel }}</p>
+              }
               <p class="text-sm text-slate-500 mb-3">{{ item.category }}</p>
               <div class="flex items-center justify-between">
                 <div class="flex items-center border border-slate-200 rounded-lg bg-slate-50">
-                  <button (click)="cartService.updateQuantity(item.id, -1)" class="px-3 py-1 text-slate-500 hover:text-amber-600" type="button">-</button>
+                  <button (click)="cartService.updateQuantity(lineKey(item), -1)" class="px-3 py-1 text-slate-500 hover:text-amber-600" type="button">-</button>
                   <span class="px-3 py-1 font-medium text-slate-800 min-w-[2rem] text-center">{{ item.quantity }}</span>
-                  <button (click)="cartService.updateQuantity(item.id, 1)" class="px-3 py-1 text-slate-500 hover:text-amber-600" type="button">+</button>
+                  <button (click)="cartService.updateQuantity(lineKey(item), 1)" class="px-3 py-1 text-slate-500 hover:text-amber-600" type="button">+</button>
                 </div>
-                <button (click)="cartService.removeFromCart(item.id)" class="text-sm text-red-500 hover:text-red-700 font-medium" type="button">Remove</button>
+                <button (click)="cartService.removeFromCart(lineKey(item))" class="text-sm text-red-500 hover:text-red-700 font-medium" type="button">Remove</button>
               </div>
             </div>
             <div class="sm:text-right w-full sm:w-auto mt-2 sm:mt-0 flex justify-between sm:block border-t sm:border-0 border-slate-100 pt-3 sm:pt-0">

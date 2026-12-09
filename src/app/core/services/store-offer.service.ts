@@ -18,7 +18,7 @@ export class StoreOfferService {
   toCartLines(cart: CartItem[]): CheckoutCartLine[] {
     return cart.map((item) => ({
       productId: item.id,
-      productName: item.name,
+      productName: item.variantLabel ? `${item.name} (${item.variantLabel})` : item.name,
       quantity: item.quantity,
       price: item.price,
     }));

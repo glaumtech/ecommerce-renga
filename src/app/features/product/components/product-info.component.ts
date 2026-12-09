@@ -1,9 +1,10 @@
-import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
-import { Product } from '../../../core/models/product.model';
+import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
+import { Product, ProductVariant } from '../../../core/models/product.model';
 import { ProductPriceComponent } from '../../../shared/components/product-price/product-price.component';
+import { AppCurrencyPipe } from '../../../shared/pipes/app-currency.pipe';
 @Component({
   selector: 'app-product-info',
-  imports: [ProductPriceComponent],
+  imports: [ProductPriceComponent, AppCurrencyPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="bg-white border border-slate-200 rounded-xl p-6 lg:p-8">
@@ -13,9 +14,39 @@ import { ProductPriceComponent } from '../../../shared/components/product-price/
       <h1 class="text-2xl lg:text-3xl font-bold text-slate-900 mb-6 leading-tight">{{ product().name }}</h1>
 
       <div class="mb-4">
-        <app-product-price [price]="product().price" [mrp]="product().mrp" size="lg" />
+        <app-product-price [price]="price()" [mrp]="mrp()" [unit]="variant()?.label" size="lg" />
         <p class="text-sm text-slate-500 mt-1">Inclusive of all taxes</p>
       </div>
+
+      @if (variants().length > 1) {
+        <fieldset class="mb-6 border-0 p-0 m-0 min-w-0">
+          <legend class="text-sm font-medium text-slate-700 mb-2">
+            Size: <span class="font-semibold text-slate-900">{{ variant()?.label }}</span>
+          </legend>
+          <div class="flex flex-wrap gap-2" role="radiogroup">
+            @for (v of variants(); track v.id) {
+              <button
+                type="button"
+                role="radio"
+                [attr.aria-checked]="v.id === variant()?.id"
+                (click)="variantChange.emit(v)"
+                class="min-w-[5.5rem] px-4 py-2 rounded-lg border-2 text-left transition-colors"
+                [class]="
+                  v.id === variant()?.id
+                    ? 'border-orange-600 bg-orange-50 text-slate-900'
+                    : 'border-slate-200 bg-white text-slate-700 hover:border-slate-400'
+                "
+              >
+                <span class="block text-sm font-semibold">{{ v.label }}</span>
+                @if (v.name) {
+                  <span class="block text-xs text-slate-500">{{ v.name }}</span>
+                }
+                <span class="block text-xs font-medium text-slate-600 mt-0.5">{{ v.price | appCurrency }}</span>
+              </button>
+            }
+          </div>
+        </fieldset>
+      }
 
       @if (product().desc) {
         <p class="text-slate-600 text-sm leading-relaxed mb-6">{{ product().desc }}</p>
@@ -73,6 +104,15 @@ import { ProductPriceComponent } from '../../../shared/components/product-price/
 export class ProductInfoComponent {
   readonly product = input.required<Product>();
   readonly quantity = input(1);
+  readonly variant = input<ProductVariant | null>(null);
+  readonly variantChange = output<ProductVariant>();
+
+  readonly variants = computed(() => this.product().variants ?? []);
+  readonly price = computed(() => this.variant()?.price ?? this.product().price);
+  readonly mrp = computed(() => {
+    const v = this.variant();
+    return v ? v.mrp : this.product().mrp;
+  });
   readonly increment = output<void>();
   readonly decrement = output<void>();
   readonly addToCart = output<void>();

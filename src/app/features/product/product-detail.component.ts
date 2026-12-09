@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, OnDestroy, effect, inject, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnDestroy, computed, effect, inject, input, signal } from '@angular/core';
+import { ProductVariant } from '../../core/models/product.model';
 import { Router } from '@angular/router';
 import { isReservedRoutePath } from '../../core/constants/reserved-routes';
 import { CartService } from '../../core/services/cart.service';
@@ -45,11 +46,20 @@ export class ProductDetailComponent implements OnDestroy {
   readonly detailError = this.productService.detailError;
   readonly similarProducts = this.productService.similarProducts;
   readonly quantity = signal(1);
+  private readonly chosenVariantId = signal<number | null>(null);
+
+  /** The variant picked on the page, else the first one (the price the shop page showed). */
+  readonly selectedVariant = computed<ProductVariant | null>(() => {
+    const variants = this.selectedProduct()?.variants ?? [];
+    const id = this.chosenVariantId();
+    return variants.find((v) => v.id === id) ?? variants[0] ?? null;
+  });
 
   constructor() {
     effect(() => {
       const slug = this.slug();
       this.quantity.set(1);
+      this.chosenVariantId.set(null);
       if (slug && isReservedRoutePath(slug)) {
         void this.router.navigate(['/', slug]);
         return;
@@ -91,12 +101,16 @@ export class ProductDetailComponent implements OnDestroy {
     if (!product) {
       return;
     }
-    this.cartService.addToCart(product, this.quantity());
+    this.cartService.addToCart(product, this.quantity(), this.selectedVariant());
   }
 
   buyNow(): void {
     this.addToCart();
     void this.router.navigate(['/checkout']);
+  }
+
+  selectVariant(variant: ProductVariant): void {
+    this.chosenVariantId.set(variant.id);
   }
 
   goToShop(): void {

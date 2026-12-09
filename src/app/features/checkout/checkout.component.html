@@ -218,13 +218,16 @@
         <h3 class="text-lg font-bold text-slate-800 mb-4 pb-4 border-b border-slate-200">Order Summary</h3>
 
         <div class="space-y-3 mb-4 max-h-72 overflow-y-auto pr-1">
-          @for (item of cartItems(); track item.id) {
+          @for (item of cartItems(); track lineKey(item)) {
             <div class="flex gap-3 text-sm">
               <div class="w-14 h-14 bg-white rounded-lg border border-slate-200 overflow-hidden flex-shrink-0">
                 <img [src]="item.image | productImage" [alt]="item.name" class="w-full h-full object-cover" />
               </div>
               <div class="flex-1 min-w-0">
                 <p class="font-medium text-slate-800 line-clamp-2">{{ item.name }}</p>
+                @if (item.variantLabel) {
+                  <p class="text-slate-600 mt-0.5">{{ item.variantLabel }}</p>
+                }
                 <p class="text-slate-500 mt-0.5">Qty: {{ item.quantity }}</p>
               </div>
               <span class="font-medium text-slate-800 whitespace-nowrap">{{ item.price * item.quantity | appCurrency }}</span>

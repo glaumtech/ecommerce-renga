@@ -6,6 +6,17 @@ export interface ProductMedia {
   sortOrder?: number;
 }
 
+/** One way to buy a product (a transaction unit in TrueUp), e.g. 100 g or 50 g. */
+export interface ProductVariant {
+  id: number;
+  /** Quantity text, e.g. "100 g", "1 kg", "250g pkt". */
+  label: string;
+  /** Optional name the shop gave the unit, e.g. "5-pack offer". */
+  name?: string;
+  price: number;
+  mrp?: number;
+}
+
 export interface Product {
   id: number;
   slug: string;
@@ -29,6 +40,13 @@ export interface Product {
   googleProductCategory?: string;
   gtin?: string;
   itemCondition?: string;
+  /** Variants to choose from; `price`/`mrp` above are the first variant's. Empty = sold one way only. */
+  variants?: ProductVariant[];
+}
+
+/** Variant text for a button or cart line: "5-pack offer · 250g pkt" or just "100 g". */
+export function variantText(variant: ProductVariant): string {
+  return variant.name ? `${variant.name} · ${variant.label}` : variant.label;
 }
 
 export interface Category {

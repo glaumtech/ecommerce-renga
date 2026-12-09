@@ -17,6 +17,8 @@
       <app-product-info
         [product]="product"
         [quantity]="quantity()"
+        [variant]="selectedVariant()"
+        (variantChange)="selectVariant($event)"
         (increment)="incrementQuantity()"
         (decrement)="decrementQuantity()"
         (addToCart)="addToCart()"
