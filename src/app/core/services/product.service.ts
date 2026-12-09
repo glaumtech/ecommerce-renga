@@ -42,6 +42,7 @@ interface StoreProductVariantDto {
   id: number;
   label?: string;
   name?: string | null;
+  unitType?: string | null;
   price: number | string;
   mrp?: number | string | null;
   inStock?: boolean;
@@ -298,6 +299,7 @@ export class ProductService {
           id: v.id,
           label: v.label || '',
           name: v.name || undefined,
+          unitType: v.unitType || undefined,
           price: Number(v.price),
           mrp: v.mrp != null ? Number(v.mrp) : undefined,
           inStock: v.inStock,
