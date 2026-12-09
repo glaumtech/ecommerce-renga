@@ -45,7 +45,7 @@ export interface CheckoutPayload {
   state: string;
   zipCode: string;
   paymentMethod: string;
-  items: { productId: number; quantity: number }[];
+  items: { productId: number; quantity: number; variantId?: number }[];
   offerId?: number;
 }
 

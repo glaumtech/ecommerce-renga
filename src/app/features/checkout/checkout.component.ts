@@ -3,7 +3,7 @@ import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { AbstractControl, FormBuilder, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { debounceTime, distinctUntilChanged, finalize, map, of, switchMap } from 'rxjs';
-import { CartService } from '../../core/services/cart.service';
+import { CartService, lineKeyOf } from '../../core/services/cart.service';
 import { AuthService } from '../../core/services/auth.service';
 import { OrderService, SavedCheckoutAddress } from '../../core/services/order.service';
 import { StoreOfferService } from '../../core/services/store-offer.service';
@@ -42,6 +42,7 @@ export class CheckoutComponent implements OnInit {
   private readonly storeOfferService = inject(StoreOfferService);
 
   readonly cartItems = this.cartService.items;
+  readonly lineKey = lineKeyOf;
   readonly cartSubtotal = this.cartService.cartTotal;
   readonly cartCount = this.cartService.cartCount;
   readonly loading = this.orderService.loading;

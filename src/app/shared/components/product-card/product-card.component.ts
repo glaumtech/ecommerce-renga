@@ -43,7 +43,7 @@ import {
       </a>
       <div class="px-5 pb-2.5 flex items-center justify-between pt-2 border-t border-slate-50 mt-auto">
  
-        <app-product-price [price]="product().price" [mrp]="product().mrp" size="md" />
+        <app-product-price [price]="product().price" [mrp]="product().mrp" [unit]="product().variants?.[0]?.label" size="md" />
         <button
           (click)="onAddToCart($event)"
           class="flex items-center justify-center bg-slate-900 hover:bg-amber-600 text-white p-2.5 rounded-lg transition-colors"

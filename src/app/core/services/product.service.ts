@@ -3,7 +3,7 @@ import { isPlatformBrowser } from '@angular/common';
 import { ApplicationRef, Injectable, PLATFORM_ID, computed, inject, signal } from '@angular/core';
 import { Observable, catchError, finalize, map, of, shareReplay } from 'rxjs';
 import { environment } from '../../../environments/environment';
-import { ALL_CATEGORY, Category, Product } from '../models/product.model';
+import { ALL_CATEGORY, Category, Product, ProductVariant } from '../models/product.model';
 import { toUserFriendlyErrorMessage } from '../utils/api-error.util';
 import { resolveProductImageUrl } from '../utils/product-image.util';
 import { resolveCategoryImageUrl } from '../utils/category-image.util';
@@ -35,6 +35,15 @@ interface StoreProductDto {
   googleProductCategory?: string;
   gtin?: string;
   itemCondition?: string;
+  variants?: StoreProductVariantDto[];
+}
+
+interface StoreProductVariantDto {
+  id: number;
+  label?: string;
+  name?: string | null;
+  price: number | string;
+  mrp?: number | string | null;
 }
 
 interface StoreProductMediaDto {
@@ -282,6 +291,15 @@ export class ProductService {
       googleProductCategory: dto.googleProductCategory,
       gtin: dto.gtin,
       itemCondition: dto.itemCondition,
+      variants: (dto.variants ?? [])
+        .map((v): ProductVariant => ({
+          id: v.id,
+          label: v.label || '',
+          name: v.name || undefined,
+          price: Number(v.price),
+          mrp: v.mrp != null ? Number(v.mrp) : undefined,
+        }))
+        .filter((v) => v.price > 0),
     };
   }
 }

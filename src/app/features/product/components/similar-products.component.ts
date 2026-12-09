@@ -33,7 +33,7 @@ import { PRODUCT_PLACEHOLDER_IMAGE } from '../../../core/utils/product-image.uti
               </div>
               <div class="p-3">
                 <p class="text-xs font-medium text-slate-800 line-clamp-2 leading-tight mb-1">{{ product.name }}</p>
-                <app-product-price [price]="product.price" [mrp]="product.mrp" size="sm" />
+                <app-product-price [price]="product.price" [mrp]="product.mrp" [unit]="product.variants?.[0]?.label" size="sm" />
               </div>
             </a>
           }
