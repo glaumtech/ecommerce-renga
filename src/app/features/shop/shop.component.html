@@ -88,7 +88,13 @@
 
     <div class="flex-1 min-w-0">
       <div class="flex flex-wrap justify-between items-center gap-3 mb-6">
-        <p class="text-slate-600 font-medium">{{ filteredProducts().length }} Products Found</p>
+        <p class="text-slate-600 font-medium" aria-live="polite">
+          @if (loadingMore()) {
+            Showing {{ filteredProducts().length }} products… <span class="text-slate-400">loading more</span>
+          } @else {
+            {{ filteredProducts().length }} Products Found
+          }
+        </p>
         <div class="flex items-center gap-2">
           <label for="shop-sort" class="text-sm text-slate-500">Sort by</label>
           <select
@@ -117,7 +123,27 @@
           @for (product of filteredProducts(); track product.id; let i = $index) {
             <app-product-card [product]="product" [priority]="i < 6" (addToCart)="addToCart($event)" />
           }
+          @if (loadingMore()) {
+            @for (s of skeletonCards; track s) {
+              <div class="bg-white rounded-xl border border-slate-100 shadow-sm overflow-hidden animate-pulse" aria-hidden="true">
+                <div class="aspect-[4/3] bg-slate-100"></div>
+                <div class="p-5 space-y-3">
+                  <div class="h-3 w-20 bg-slate-100 rounded"></div>
+                  <div class="h-4 w-3/4 bg-slate-100 rounded"></div>
+                  <div class="h-5 w-24 bg-slate-100 rounded"></div>
+                </div>
+              </div>
+            }
+          }
         </div>
+        @if (loadMoreFailed()) {
+          <div class="mt-6 flex flex-wrap items-center justify-center gap-3 text-sm text-slate-600">
+            <span>We couldn't load all the products.</span>
+            <button type="button" (click)="retry()" class="font-semibold text-amber-700 hover:text-amber-800 underline">
+              Try again
+            </button>
+          </div>
+        }
       } @else {
         <app-empty-state
           title="No products found"
@@ -170,7 +196,7 @@
           (click)="filtersOpen.set(false)"
           class="w-full bg-amber-600 hover:bg-amber-700 text-white font-semibold py-3 rounded-lg transition-colors"
         >
-          Show {{ filteredProducts().length }} products
+          Show {{ filteredProducts().length }}{{ loadingMore() ? '+' : '' }} products
         </button>
       </div>
     </div>
