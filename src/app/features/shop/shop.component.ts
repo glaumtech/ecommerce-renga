@@ -9,15 +9,13 @@ import {
 } from '../../core/constants/category-seo.constants';
 import { ALL_CATEGORY, Category, Product } from '../../core/models/product.model';
 import { CartService } from '../../core/services/cart.service';
-import { ProductService } from '../../core/services/product.service';
+import { ProductService, ProductSortOption, sortProducts } from '../../core/services/product.service';
 import { SeoService } from '../../core/services/seo.service';
 import { StoreSeoService } from '../../core/services/store-seo.service';
 import { EmptyStateComponent } from '../../shared/components/empty-state/empty-state.component';
 import { FiltersSidebarComponent } from '../../shared/components/filters-sidebar/filters-sidebar.component';
 import { LoadingSpinnerComponent } from '../../shared/components/loading-spinner/loading-spinner.component';
 import { ProductCardComponent } from '../../shared/components/product-card/product-card.component';
-
-type ProductSortOption = 'name' | 'price';
 
 interface ShopRouteState {
   hub: CategoryHubSeo | undefined;
@@ -40,7 +38,11 @@ export class ShopComponent {
   private readonly storeSeoService = inject(StoreSeoService);
 
   readonly loading = this.productService.loading;
+  readonly loadingMore = this.productService.loadingMore;
+  readonly loadMoreFailed = this.productService.loadMoreFailed;
   readonly error = this.productService.error;
+  /** Placeholder cards shown under the first products while the rest load. */
+  readonly skeletonCards = [0, 1, 2];
   readonly searchQuery = signal('');
   readonly selectedCategory = signal(ALL_CATEGORY);
   readonly sortBy = signal<ProductSortOption>('name');
@@ -95,6 +97,8 @@ export class ShopComponent {
   onSortChange(event: Event): void {
     const value = (event.target as HTMLSelectElement).value as ProductSortOption;
     this.sortBy.set(value);
+    // Instant once the whole catalogue is cached; before that, reloads the first products in this order.
+    this.loadProducts();
   }
 
   onCategoryChange(category: string): void {
@@ -172,10 +176,13 @@ export class ShopComponent {
   }
 
   private loadProducts(): void {
-    this.productService.loadProducts({
-      category: this.selectedCategory(),
-      q: this.searchQuery(),
-    });
+    this.productService.loadProducts(
+      {
+        category: this.selectedCategory(),
+        q: this.searchQuery(),
+      },
+      this.sortBy()
+    );
   }
 
   private applyPageSeo(): void {
@@ -204,14 +211,6 @@ export class ShopComponent {
       },
     });
   }
-}
-
-function sortProducts(products: Product[], sortBy: ProductSortOption): Product[] {
-  const copy = [...products];
-  if (sortBy === 'price') {
-    return copy.sort((a, b) => a.price - b.price);
-  }
-  return copy.sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }));
 }
 
 function sortCategoryTreeByName(categories: Category[]): Category[] {
