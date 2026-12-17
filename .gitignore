@@ -41,3 +41,5 @@ testem.log
 .DS_Store
 Thumbs.db
 .cursor-pilot/
+# Link-preview image cache (scripts/build-og-images.mjs)
+/.og-cache
