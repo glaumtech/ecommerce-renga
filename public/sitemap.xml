@@ -23,6 +23,8 @@
   <url><loc>https://rengaa.in/aavaram_poo_tea_powder</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/nalangu_maavu_250g</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/vellari_seed</loc><priority>0.6</priority></url>
+  <url><loc>https://rengaa.in/nannari_root_10g</loc><priority>0.6</priority></url>
+  <url><loc>https://rengaa.in/sabja_seed</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/nellicharu_500ml</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/sakkaraikolli_saaru_500ml</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/annai_massage_oil</loc><priority>0.6</priority></url>
@@ -51,9 +53,13 @@
   <url><loc>https://rengaa.in/thaen_nelli</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/kaadhi_kraft_sandal_soap</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/aadathodai_podi_50g</loc><priority>0.6</priority></url>
+  <url><loc>https://rengaa.in/aali_vidhai_podi</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/parangipattai_chooranam</loc><priority>0.6</priority></url>
+  <url><loc>https://rengaa.in/seeraga_chooranam</loc><priority>0.6</priority></url>
+  <url><loc>https://rengaa.in/seendhil_chooranam</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/thiriphala_chooranam_100g_2</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/asta_chooranam_annai</loc><priority>0.6</priority></url>
+  <url><loc>https://rengaa.in/asta_chooranam_2</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/amukkara_chooranam</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/parangipattai_chooranam_2</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/karpoorathi_thailam</loc><priority>0.6</priority></url>
@@ -72,6 +78,8 @@
   <url><loc>https://rengaa.in/vallarai_tablets_large</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/vallarai_tablets_small</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/ponnavarai_tablets</loc><priority>0.6</priority></url>
+  <url><loc>https://rengaa.in/kabasura_kudineer_large</loc><priority>0.6</priority></url>
+  <url><loc>https://rengaa.in/kabasura_kudineer_small_2</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/prasava_nadakaya_legiyam_125g</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/pithavaayu_legiyam_small</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/pithavaayu_legiyam_large</loc><priority>0.6</priority></url>
@@ -109,6 +117,7 @@
   <url><loc>https://rengaa.in/jaathikai_podi</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/kalarchikai_podi</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/h_keezhanelli_podi</loc><priority>0.6</priority></url>
+  <url><loc>https://rengaa.in/sirunerunjil_podi_2</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/koraikizhangu_podi_2</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/kuppaimeni_podi_2</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/sembaruthi_podi</loc><priority>0.6</priority></url>
@@ -116,7 +125,9 @@
   <url><loc>https://rengaa.in/maasikkai_podi_2</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/maavilangapattai_podi</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/manjal_karisalai_podi</loc><priority>0.6</priority></url>
+  <url><loc>https://rengaa.in/marudhampattai_podi</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/marudhani_podi</loc><priority>0.6</priority></url>
+  <url><loc>https://rengaa.in/vallarai_podi</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/mudakathan_podi</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/thuthi_elai_podi</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/thiriphala_podi</loc><priority>0.6</priority></url>
@@ -133,11 +144,15 @@
   <url><loc>https://rengaa.in/omam_podi</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/neeli_avuri_podi</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/nilavarai_podi</loc><priority>0.6</priority></url>
+  <url><loc>https://rengaa.in/marudhani_podi_2</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/nilavembu_podi</loc><priority>0.6</priority></url>
+  <url><loc>https://rengaa.in/vilva_elai_podi</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/perunerunjil_mul_podi</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/pirandai_podi</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/ponnangani_podi</loc><priority>0.6</priority></url>
+  <url><loc>https://rengaa.in/oridhazh_thaamarai_podi_annai</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/rosa_ithazh_podi</loc><priority>0.6</priority></url>
+  <url><loc>https://rengaa.in/vendhaya_podi</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/poonaikaali_vithai_podi_3</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/h_poolankizhangu_podi</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/musumusukai_podi_2</loc><priority>0.6</priority></url>
@@ -145,6 +160,7 @@
   <url><loc>https://rengaa.in/sembaruthi_podi_annai</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/mookkirattai_podi</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/murungai_pisin_podi</loc><priority>0.6</priority></url>
+  <url><loc>https://rengaa.in/nerunjil_mul_podi</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/siriyanangai_podi_2</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/sirukurinjan_podi_2</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/murungai_vithai_podi</loc><priority>0.6</priority></url>
@@ -161,6 +177,7 @@
   <url><loc>https://rengaa.in/athipattai_podi</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/vallarai_podi_3</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/h_vasambu_podi</loc><priority>0.6</priority></url>
+  <url><loc>https://rengaa.in/seeyakai_100g</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/nelli_vathal</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/vasambu_25g</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/thiraatchai_seed</loc><priority>0.6</priority></url>
@@ -170,7 +187,12 @@
   <url><loc>https://rengaa.in/seendhil_kodi</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/mor_milagai</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/sembaruthi_poo</loc><priority>0.6</priority></url>
+  <url><loc>https://rengaa.in/magizham_poo</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/roja_poo</loc><priority>0.6</priority></url>
+  <url><loc>https://rengaa.in/vendhayam</loc><priority>0.6</priority></url>
+  <url><loc>https://rengaa.in/panneer_poo</loc><priority>0.6</priority></url>
+  <url><loc>https://rengaa.in/olive_seed</loc><priority>0.6</priority></url>
+  <url><loc>https://rengaa.in/kandam_thippili</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/kadukkai</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/venkadugu</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/naaikadugu_100g</loc><priority>0.6</priority></url>
@@ -197,9 +219,13 @@
   <url><loc>https://rengaa.in/maruthani_thailam</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/h_venpulli_thailam_100ml</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/aloe_pile_capsule</loc><priority>0.6</priority></url>
+  <url><loc>https://rengaa.in/padigara_parppam</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/vadhanarayana_thailam_100ml</loc><priority>0.6</priority></url>
+  <url><loc>https://rengaa.in/sundai_vatral_chooranam</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/thirikadugu_chooranam_100g</loc><priority>0.6</priority></url>
+  <url><loc>https://rengaa.in/vellai_karisalai_podi_2</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/rasnadi_chooranam</loc><priority>0.6</priority></url>
+  <url><loc>https://rengaa.in/ponnavarai_chooranam</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/asogapattai_chooranam</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/nutromalt_sugar_free</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/thettran_kottai_legiyam</loc><priority>0.6</priority></url>
@@ -234,15 +260,24 @@
   <url><loc>https://rengaa.in/thuthi_ilai_saaru_500ml</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/kodambuli_kollu_saaru_500ml</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/aloe_vera_saaru_500ml</loc><priority>0.6</priority></url>
+  <url><loc>https://rengaa.in/oma_uppu_10g</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/pudhina_uppu_10g</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/arappu_thool_pachai_250g</loc><priority>0.6</priority></url>
+  <url><loc>https://rengaa.in/white_ellu_100g</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/kungulyam_100g</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/turmeric_powder</loc><priority>0.6</priority></url>
+  <url><loc>https://rengaa.in/manathakkali_seed</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/jaathi_bathiri_10g</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/pain_balm</loc><priority>0.6</priority></url>
+  <url><loc>https://rengaa.in/urundai_thippili</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/vilva_podi</loc><priority>0.6</priority></url>
+  <url><loc>https://rengaa.in/athimathura_podi</loc><priority>0.6</priority></url>
+  <url><loc>https://rengaa.in/sooriya_gandhi_seed_100g</loc><priority>0.6</priority></url>
+  <url><loc>https://rengaa.in/kopparai</loc><priority>0.6</priority></url>
+  <url><loc>https://rengaa.in/yelakkai_10g</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/virali_manjal_100g</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/urunda_manjal_100g</loc><priority>0.6</priority></url>
+  <url><loc>https://rengaa.in/kasturi_manjal</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/aloe_pile_syrup</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/madhulai_manappagu</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/aloe_vera_gel_200g</loc><priority>0.6</priority></url>
@@ -252,15 +287,21 @@
   <url><loc>https://rengaa.in/jkb_coconut_oil_soap</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/siriyanangai_podi_3</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/koraikizhangu_podi</loc><priority>0.6</priority></url>
+  <url><loc>https://rengaa.in/sukku_podi_2</loc><priority>0.6</priority></url>
+  <url><loc>https://rengaa.in/sarkkaraikolli_podi_50g</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/prasava_podi</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/asogappattai_podi</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/vazhaithandu_podi</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/thippili_podi</loc><priority>0.6</priority></url>
+  <url><loc>https://rengaa.in/avuri_elai_podi_2</loc><priority>0.6</priority></url>
+  <url><loc>https://rengaa.in/jathikkai_special_podi</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/karunjeeraga_podi</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/maasikkai_podi</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/krambu_podi</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/nilavembu_podi_2</loc><priority>0.6</priority></url>
+  <url><loc>https://rengaa.in/orange_thozh_podi</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/poozhankilangu_podi</loc><priority>0.6</priority></url>
+  <url><loc>https://rengaa.in/jeeraga_podi</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/nutromalt_sugar_added</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/boonthikottai_podi_50g</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/murungai_poo_podi_2</loc><priority>0.6</priority></url>
@@ -274,6 +315,7 @@
   <url><loc>https://rengaa.in/karunjeeragam</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/kadukkai_podi_50g</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/pachapayiru</loc><priority>0.6</priority></url>
+  <url><loc>https://rengaa.in/yelakkai</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/lavangappattai_podi_50g</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/arasam_pattai_podi_50g</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/karuvelam_pattai_50g</loc><priority>0.6</priority></url>
@@ -293,6 +335,7 @@
   <url><loc>https://rengaa.in/pirandai_podi_50g</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/mookkirattai_podi_50g</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/sirupeelai_podi_50g</loc><priority>0.6</priority></url>
+  <url><loc>https://rengaa.in/sitharathai_podi_50g</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/ashwagandha_podi_50g</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/roja_poo_podi_50g</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/avuri_ilai_podi_50g</loc><priority>0.6</priority></url>
@@ -308,6 +351,7 @@
   <url><loc>https://rengaa.in/iluppai_oil_100ml</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/castor_oil_100ml</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/clove_oil_10ml</loc><priority>0.6</priority></url>
+  <url><loc>https://rengaa.in/naththai_parppam_10g</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/kadukkai_legiyam_250g</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/deepawali_legiyam_100g</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/prasava_nadakaya_legiyam_250g_2</loc><priority>0.6</priority></url>
@@ -315,12 +359,28 @@
   <url><loc>https://rengaa.in/vankumari_kalpam_250g</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/kungiliya_vennai_100g</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/pacha_poosani_seed</loc><priority>0.6</priority></url>
+  <url><loc>https://rengaa.in/saliya_seed</loc><priority>0.6</priority></url>
+  <url><loc>https://rengaa.in/siya_seed</loc><priority>0.6</priority></url>
+  <url><loc>https://rengaa.in/boonthikottai_10g</loc><priority>0.6</priority></url>
+  <url><loc>https://rengaa.in/poolankizhangu_10g</loc><priority>0.6</priority></url>
+  <url><loc>https://rengaa.in/aavaram_poo</loc><priority>0.6</priority></url>
+  <url><loc>https://rengaa.in/badam_pisin</loc><priority>0.6</priority></url>
+  <url><loc>https://rengaa.in/naauruvi_seed_10g</loc><priority>0.6</priority></url>
+  <url><loc>https://rengaa.in/valamburi_idamburi_10g</loc><priority>0.6</priority></url>
+  <url><loc>https://rengaa.in/murungai_vidhai_10g</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/vaal_milagu</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/aamanakku_seed_10g</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/amukkira_kizhangu_10g</loc><priority>0.6</priority></url>
+  <url><loc>https://rengaa.in/devathaaru_10g</loc><priority>0.6</priority></url>
+  <url><loc>https://rengaa.in/iluppai_poo_10g</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/thamarai_vidhai_10g</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/adhimadhuram</loc><priority>0.6</priority></url>
+  <url><loc>https://rengaa.in/keerai_vidhai_100g</loc><priority>0.6</priority></url>
+  <url><loc>https://rengaa.in/veppam_poo_podi_100g</loc><priority>0.6</priority></url>
+  <url><loc>https://rengaa.in/neermulli_seed_100g</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/rosemeri</loc><priority>0.6</priority></url>
+  <url><loc>https://rengaa.in/ponnatharam_100g</loc><priority>0.6</priority></url>
+  <url><loc>https://rengaa.in/annasi_poo_100g</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/senbaga_mottu_100g</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/oosi_kandham_100g</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/kadugu_rohini_100g</loc><priority>0.6</priority></url>
@@ -333,6 +393,9 @@
   <url><loc>https://rengaa.in/rose_petals_soap_125g</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/siri_sai_paruththi_paal_mix_200g</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/siri_sai_sukku_kaapi_200g</loc><priority>0.6</priority></url>
+  <url><loc>https://rengaa.in/karu_manjal_100g</loc><priority>0.6</priority></url>
+  <url><loc>https://rengaa.in/kotta_paakku</loc><priority>0.6</priority></url>
+  <url><loc>https://rengaa.in/vella_milagu_100g</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/aragaja_tharpai_3g</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/pooja_chandan_tika_250g</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/thiraviyapattai_100g</loc><priority>0.6</priority></url>
@@ -343,20 +406,30 @@
   <url><loc>https://rengaa.in/kabasura_kudineer_syrup_200ml</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/thamarai_syrup_690ml</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/shc_fig_amla_syrup_500ml</loc><priority>0.6</priority></url>
+  <url><loc>https://rengaa.in/karisalai_karpam_chooranam_100g</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/nilavembu_kudineer_chooranam_50g</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/sarkarai_kolli_chooranam_50g</loc><priority>0.6</priority></url>
+  <url><loc>https://rengaa.in/naavalkottai_chooranam_100g</loc><priority>0.6</priority></url>
+  <url><loc>https://rengaa.in/nilaavarai_chooranam_100g</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/sarkaraikolli_chooranam_250g</loc><priority>0.6</priority></url>
+  <url><loc>https://rengaa.in/thaaleesadhi_chooranam_100g</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/udayam_oil_200ml</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/udayam_oil_500ml</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/jm_palpodi</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/nakkuppuchi_kudineer_syrup_200ml</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/vadhanarana_thailam_50ml</loc><priority>0.6</priority></url>
+  <url><loc>https://rengaa.in/kalkanndu_bold_10g</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/venpoosani_vithai</loc><priority>0.6</priority></url>
+  <url><loc>https://rengaa.in/gugulu_sambrani_10g</loc><priority>0.6</priority></url>
+  <url><loc>https://rengaa.in/seeragam_10g</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/brass_cleaner_125ml</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/kayakalpam_legiyam_250g</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/amla_hair_oil_120ml_dharani</loc><priority>0.6</priority></url>
+  <url><loc>https://rengaa.in/padigaram</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/thulasi_kof_syrup_200ml</loc><priority>0.6</priority></url>
+  <url><loc>https://rengaa.in/manjista_podi_50g</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/sarkaraikolli_chooranam_150g</loc><priority>0.6</priority></url>
+  <url><loc>https://rengaa.in/makkana</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/luboob_kabir_legiyam</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/aragaja_pure</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/udayam_oil_1l</loc><priority>0.6</priority></url>
@@ -440,7 +513,6 @@
   <url><loc>https://rengaa.in/thuthuviruthi_powder_agasthiyar</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/orithalthamarai_powder_agasthiyar</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/nilapannaikilangu_powder_agasthiyar</loc><priority>0.6</priority></url>
-  <url><loc>https://rengaa.in/navalkottai_powder_agasthiyar</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/poonaikalivithai_powderagasthiyar</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/kalarchikai_powder_agasthiyar</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/aswagandha_gutika</loc><priority>0.6</priority></url>
@@ -553,4 +625,5 @@
   <url><loc>https://rengaa.in/kazharchikkai_powder_annai_aravindh</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/arasampattai_powder_annai_aravindh</loc><priority>0.6</priority></url>
   <url><loc>https://rengaa.in/kirambu_powder_annai_aravindh</loc><priority>0.6</priority></url>
+  <url><loc>https://rengaa.in/mahishasura_mardini_sambrani</loc><priority>0.6</priority></url>
 </urlset>
