@@ -6,7 +6,7 @@
     "start": "ng serve",
     "build": "ng build",
     "prebuildrenga": "node scripts/generate-prerender-routes.mjs && node scripts/fetch-sitemap.mjs",
-    "buildrenga": "npm run prebuildrenga && ng build --configuration=renga",
+    "buildrenga": "npm run prebuildrenga && ng build --configuration=renga && node scripts/build-og-images.mjs",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "e2e": "playwright test",
@@ -47,6 +47,7 @@
     "karma-jasmine-html-reporter": "~2.1.0",
     "playwright": "^1.60.0",
     "postcss": "^8.5.15",
+    "sharp": "^0.34.5",
     "tailwindcss": "^4.3.0",
     "typescript": "~5.7.2"
   }

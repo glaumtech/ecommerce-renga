@@ -32,9 +32,7 @@ export class SeoService {
     this.meta.updateTag({ property: 'og:type', content: 'website' });
     this.meta.updateTag({ name: 'robots', content: 'index' });
 
-    if (settings.ogDefaultImage) {
-      this.meta.updateTag({ property: 'og:image', content: settings.ogDefaultImage });
-    }
+    this.applyShareTags(settings, siteName, description, siteUrl + '/');
 
     this.setCanonical(siteUrl + '/');
     this.applySiteMetaTags(settings);
@@ -58,6 +56,7 @@ export class SeoService {
     this.meta.updateTag({ property: 'og:description', content: description });
     this.meta.updateTag({ property: 'og:type', content: 'website' });
     this.meta.updateTag({ property: 'og:url', content: canonicalUrl });
+    this.applyShareTags(settings, title, description, canonicalUrl);
 
     this.setCanonical(canonicalUrl);
     this.applySiteMetaTags(settings);
@@ -78,6 +77,7 @@ export class SeoService {
     this.meta.updateTag({ property: 'og:description', content: hub.description });
     this.meta.updateTag({ property: 'og:type', content: 'website' });
     this.meta.updateTag({ property: 'og:url', content: canonicalUrl });
+    this.applyShareTags(settings, title, hub.description, canonicalUrl);
 
     this.setCanonical(canonicalUrl);
     this.applySiteMetaTags(settings);
@@ -100,6 +100,7 @@ export class SeoService {
     this.meta.updateTag({ property: 'og:description', content: description });
     this.meta.updateTag({ property: 'og:type', content: 'website' });
     this.meta.updateTag({ property: 'og:url', content: canonicalUrl });
+    this.applyShareTags(settings, title, description, canonicalUrl);
 
     this.setCanonical(canonicalUrl);
     this.applySiteMetaTags(settings);
@@ -122,6 +123,7 @@ export class SeoService {
     this.meta.updateTag({ property: 'og:description', content: description });
     this.meta.updateTag({ property: 'og:type', content: 'website' });
     this.meta.updateTag({ property: 'og:url', content: canonicalUrl });
+    this.applyShareTags(settings, title, description, canonicalUrl);
 
     this.setCanonical(canonicalUrl);
     this.applySiteMetaTags(settings);
@@ -145,6 +147,7 @@ export class SeoService {
     this.meta.updateTag({ property: 'og:description', content: description });
     this.meta.updateTag({ property: 'og:type', content: 'website' });
     this.meta.updateTag({ property: 'og:url', content: canonicalUrl });
+    this.applyShareTags(settings, title, description, canonicalUrl);
 
     this.setCanonical(canonicalUrl);
     this.applySiteMetaTags(settings);
@@ -181,9 +184,7 @@ export class SeoService {
     this.meta.updateTag({ property: 'og:url', content: canonicalUrl });
     this.meta.updateTag({ property: 'og:type', content: 'product' });
     this.meta.updateTag({ property: 'og:site_name', content: siteName });
-    if (image) {
-      this.meta.updateTag({ property: 'og:image', content: image });
-    }
+    this.applyShareTags(settings, title, description, canonicalUrl, image);
 
     this.setCanonical(canonicalUrl);
     this.setProductJsonLd(product, settings, canonicalUrl, image);
@@ -194,6 +195,61 @@ export class SeoService {
 
   clearProductSeo(settings: StoreSeoSettings): void {
     this.applyStoreDefaults(settings);
+  }
+
+  /**
+   * Link-preview tags read by WhatsApp, Facebook, Telegram, X, LinkedIn, Slack, etc.
+   * Every page gets an image: the page's own, else Store SEO's default OG image,
+   * else the bundled /og-default.jpg (shop logo, 600x600). Product images are
+   * swapped for small CloudFront-hosted copies after the build by
+   * scripts/build-og-images.mjs, which also adds their width and height.
+   */
+  private applyShareTags(
+    settings: StoreSeoSettings,
+    title: string,
+    description: string,
+    url: string,
+    image?: string
+  ): void {
+    const siteUrl = settings.siteUrl?.replace(/\/+$/, '') || 'https://rengaa.in';
+    const bundledDefault = !image && !settings.ogDefaultImage;
+    const resolved = this.absoluteUrl(image || settings.ogDefaultImage || '/og-default.jpg', siteUrl);
+
+    this.meta.updateTag({ property: 'og:url', content: url });
+    this.meta.updateTag({ property: 'og:locale', content: 'en_IN' });
+    this.meta.updateTag({ property: 'og:image', content: resolved });
+    this.meta.updateTag({ property: 'og:image:alt', content: title });
+    if (resolved.startsWith('https://')) {
+      this.meta.updateTag({ property: 'og:image:secure_url', content: resolved });
+    } else {
+      this.meta.removeTag("property='og:image:secure_url'");
+    }
+    if (bundledDefault) {
+      this.meta.updateTag({ property: 'og:image:type', content: 'image/jpeg' });
+      this.meta.updateTag({ property: 'og:image:width', content: '600' });
+      this.meta.updateTag({ property: 'og:image:height', content: '600' });
+    } else {
+      this.meta.removeTag("property='og:image:type'");
+      this.meta.removeTag("property='og:image:width'");
+      this.meta.removeTag("property='og:image:height'");
+    }
+
+    this.meta.updateTag({ name: 'twitter:card', content: 'summary_large_image' });
+    this.meta.updateTag({ name: 'twitter:title', content: title });
+    if (description) {
+      this.meta.updateTag({ name: 'twitter:description', content: description });
+    }
+    this.meta.updateTag({ name: 'twitter:image', content: resolved });
+  }
+
+  private absoluteUrl(url: string, siteUrl: string): string {
+    if (/^https?:\/\//i.test(url)) {
+      return url;
+    }
+    if (url.startsWith('//')) {
+      return `https:${url}`;
+    }
+    return `${siteUrl}/${url.replace(/^\/+/, '')}`;
   }
 
   private applySiteMetaTags(settings: StoreSeoSettings): void {
