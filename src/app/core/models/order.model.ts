@@ -49,6 +49,20 @@ export interface CheckoutPayload {
   offerId?: number;
 }
 
+/**
+ * What customers and staff see for a status. Only the wording changes: the API and the database keep
+ * the original values (Pending, Accepted, ...).
+ */
+const ORDER_STATUS_LABELS: Partial<Record<OrderStatus, string>> = {
+  Pending: 'Ordered',
+  Accepted: 'Processing',
+};
+
+export function orderStatusLabel(status: string): string {
+  const normalized = normalizeOrderStatus(status);
+  return ORDER_STATUS_LABELS[normalized] ?? normalized;
+}
+
 export function normalizeOrderStatus(status: string): OrderStatus {
   if (status === 'Processing') {
     return 'Pending';

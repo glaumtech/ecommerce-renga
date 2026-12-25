@@ -1,7 +1,7 @@
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 import { AppCurrencyPipe } from '../../../shared/pipes/app-currency.pipe';
-import { AdminOrder } from '../../../core/models/order.model';
+import { AdminOrder, orderStatusLabel } from '../../../core/models/order.model';
 
 @Component({
   selector: 'app-order-list',
@@ -45,7 +45,7 @@ import { AdminOrder } from '../../../core/models/order.model';
                 [class.bg-red-100]="order.status === 'Cancelled'"
                 [class.text-red-800]="order.status === 'Cancelled'"
               >
-                {{ order.status }}
+                {{ orderStatusLabel(order.status) }}
               </span>
             </div>
           </button>
@@ -57,6 +57,7 @@ import { AdminOrder } from '../../../core/models/order.model';
   `,
 })
 export class OrderListComponent {
+  readonly orderStatusLabel = orderStatusLabel;
   readonly orders = input.required<AdminOrder[]>();
   readonly selectedId = input<string | null>(null);
   readonly selectOrder = output<string>();

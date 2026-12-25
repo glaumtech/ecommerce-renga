@@ -99,7 +99,7 @@
                         [class.text-red-600]="normalizeOrderStatus(order.status) === 'Cancelled'"
                         [class.text-amber-600]="normalizeOrderStatus(order.status) !== 'Delivered' && normalizeOrderStatus(order.status) !== 'Paid' && normalizeOrderStatus(order.status) !== 'Cancelled'"
                       >
-                        {{ normalizeOrderStatus(order.status) }}
+                        {{ orderStatusLabel(order.status) }}
                       </span>
                     </div>
                     <div class="h-2 w-full bg-slate-100 rounded-full overflow-hidden">
