@@ -5,6 +5,7 @@ import { RouterLink } from '@angular/router';
 import {
   canUserCancelOrder,
   normalizeOrderStatus,
+  orderStatusLabel,
   orderStatusMessage,
   orderStatusProgress,
 } from '../../core/models/order.model';
@@ -27,6 +28,7 @@ export class AccountComponent implements OnInit {
   readonly orderService = inject(OrderService);
 
   readonly normalizeOrderStatus = normalizeOrderStatus;
+  readonly orderStatusLabel = orderStatusLabel;
   readonly orderStatusProgress = orderStatusProgress;
   readonly orderStatusMessage = orderStatusMessage;
   readonly canUserCancelOrder = canUserCancelOrder;

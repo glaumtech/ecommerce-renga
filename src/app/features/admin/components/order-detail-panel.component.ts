@@ -1,7 +1,7 @@
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, effect, input, output, signal } from '@angular/core';
 import { AppCurrencyPipe } from '../../../shared/pipes/app-currency.pipe';
-import { AdminOrder, OrderStatus } from '../../../core/models/order.model';
+import { AdminOrder, OrderStatus, orderStatusLabel } from '../../../core/models/order.model';
 
 @Component({
   selector: 'app-order-detail-panel',
@@ -46,7 +46,7 @@ import { AdminOrder, OrderStatus } from '../../../core/models/order.model';
                 [class.bg-red-100]="order.status === 'Cancelled'"
                 [class.text-red-800]="order.status === 'Cancelled'"
               >
-                {{ order.status }}
+                {{ orderStatusLabel(order.status) }}
               </span>
             </div>
           </div>
@@ -69,7 +69,7 @@ import { AdminOrder, OrderStatus } from '../../../core/models/order.model';
                 [class.bg-red-50]="order.status === status && status === 'Cancelled'"
                 [class.text-red-700]="status === 'Cancelled'"
               >
-                {{ status }}
+                {{ orderStatusLabel(status) }}
               </button>
             }
           </div>
@@ -137,6 +137,7 @@ import { AdminOrder, OrderStatus } from '../../../core/models/order.model';
   `,
 })
 export class OrderDetailPanelComponent {
+  readonly orderStatusLabel = orderStatusLabel;
   readonly order = input.required<AdminOrder | null>();
   readonly statusChange = output<OrderStatus>();
   readonly screenshotMode = output<void>();

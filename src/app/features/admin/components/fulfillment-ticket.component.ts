@@ -1,7 +1,7 @@
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { AppCurrencyPipe } from '../../../shared/pipes/app-currency.pipe';
-import { AdminOrder, SHIPPING_FEE } from '../../../core/models/order.model';
+import { AdminOrder, SHIPPING_FEE, orderStatusLabel } from '../../../core/models/order.model';
 
 @Component({
   selector: 'app-fulfillment-ticket',
@@ -30,7 +30,7 @@ import { AdminOrder, SHIPPING_FEE } from '../../../core/models/order.model';
           <div class="flex flex-wrap gap-1.5 text-[11px] font-semibold">
             <span class="bg-white/10 rounded-full px-2.5 py-0.5">{{ order.id }}</span>
             <span class="bg-white/10 rounded-full px-2.5 py-0.5">{{ order.date | date:'d MMM y' }}</span>
-            <span [class]="statusBadgeClass(order.status)">{{ order.status }}</span>
+            <span [class]="statusBadgeClass(order.status)">{{ orderStatusLabel(order.status) }}</span>
           </div>
         </header>
 
@@ -97,6 +97,7 @@ import { AdminOrder, SHIPPING_FEE } from '../../../core/models/order.model';
   `,
 })
 export class FulfillmentTicketComponent {
+  readonly orderStatusLabel = orderStatusLabel;
   readonly order = input.required<AdminOrder | null>();
   readonly close = output<void>();
 
