@@ -91,7 +91,11 @@ export class AccountComponent implements OnInit {
 
     this.cancelError.set(null);
     this.orderService.cancelOrder(orderId, mobile).subscribe({
-      error: (err: Error) => this.cancelError.set(err.message),
+      error: (err: Error) => {
+        this.cancelError.set(err.message);
+        // The shop may have accepted the order since this page loaded: show its current status.
+        this.orderService.loadOrdersByMobile(mobile);
+      },
     });
   }
 

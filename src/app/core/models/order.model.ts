@@ -96,7 +96,7 @@ export function orderStatusMessage(status: string): string {
   }
 }
 
+/** Customers can cancel only while the order is Pending; after the shop accepts it, only staff can. */
 export function canUserCancelOrder(status: string): boolean {
-  const normalized = normalizeOrderStatus(status);
-  return normalized === 'Pending' || normalized === 'Accepted';
+  return normalizeOrderStatus(status) === 'Pending';
 }
